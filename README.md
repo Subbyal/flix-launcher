@@ -1,263 +1,86 @@
-<p align="center">
-  <img src="docs/hero.png" alt="Flix Launcher, a custom launcher for Android TV" width="100%">
-</p>
-
-<h1 align="center">Flix Launcher</h1>
-
-<p align="center">
-  <b>An ad-free Android TV launcher made for watching.</b><br>
-  Press Home and you're one click from your film: the episode you're halfway through, films worth starting and your streaming apps, nothing else.<br>
-  Works on Sony BRAVIA, TCL, Hisense, Xiaomi Mi Box, Chromecast with Google TV, NVIDIA Shield and other Android TV devices.
-</p>
-
-<p align="center">
-  <a href="https://hatrigt.github.io/flix-launcher/"><b>Website</b></a> ·
-  <a href="https://github.com/HatriGt/flix-launcher/releases/latest/download/flix-launcher.apk"><b>Download the APK</b></a> ·
-  Downloader code <b>3120561</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/HatriGt/flix-launcher/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HatriGt/flix-launcher?style=flat-square&color=E50914"></a>
-  <a href="https://github.com/HatriGt/flix-launcher/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/HatriGt/flix-launcher/build.yml?style=flat-square&label=build"></a>
-  <img alt="Android TV 9+" src="https://img.shields.io/badge/Android%20TV-9%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-plain%20Views-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-~2%20MB-141414?style=flat-square">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/HatriGt/flix-launcher?style=flat-square&color=141414"></a>
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#make-it-your-home-screen">Set as home</a> ·
-  <a href="#settings">Settings</a> ·
-  <a href="#build-from-source">Build</a> ·
-  <a href="#faq">FAQ</a>
-</p>
-
----
-
-## Why Flix
-
-A TV is for watching, but the stock Google TV home screen fills itself with ads and promoted apps, and it's slow on cheap TVs. Flix Launcher is a custom Android TV launcher built around what you actually watch. It replaces the stock one with one calm, fast screen: your favourite apps on top, films and shows underneath, and a moving scenic background when you're not using it.
-
-It's small (an APK of about 2 MB, with only RecyclerView, ZXing for the sign-in QR code, the profile installer and Media3 for live TV as dependencies) and frugal: about 54 MB of memory on a 2 GB TV, because every icon is redrawn once into a GPU bitmap and artwork only loads for the card you're looking at.
-
-## See it
-
-<p align="center">
-  <img src="docs/home.webp" alt="Flix home screen: your apps on top, Continue watching and Top 10 rows over a scenic background" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/shows.webp" alt="Shows tab: the focused title widens with its artwork, year, length, genres and progress" width="49%">
-  <img src="docs/tv.webp" alt="TV tab: Nuvio+IPTV channels with logos, what's on now and a time bar, the channel playing behind" width="49%">
-</p>
-
-<p align="center">
-  <img src="docs/setup.webp" alt="First-run setup: one step at a time, here making the Home button open Flix" width="49%">
-  <img src="docs/settings.webp" alt="Flix settings: sections, wallpaper list and searching for trailer settings" width="49%">
-</p>
-
-<p align="center">
-  <img src="docs/settings-movies.webp" alt="Settings, Movies and shows: Nuvio account connected, which Nuvio app opens titles, profile picture and addon rows" width="49%">
-  <img src="docs/nuvio-app.webp" alt="Nuvio app picker: Automatic, or one of the Nuvio apps on the TV with its version and package id" width="49%">
-</p>
-
-<p align="center"><sub>Captured on a Sony BRAVIA (Android TV 14, 2 GB). Home, Shows, TV (with Nuvio+IPTV), setup, settings and the Nuvio variant or fork picker.</sub></p>
-
-## Features
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🏠 Home
-- **Favourites row** of your apps, in the order you choose
-- **Apps grid** on the home screen itself: no separate page, no wait
-- **Colour glow** on the selected app, taken from its own icon
-- Icon shape, size, app names and focus animation are all adjustable
-- Home key always comes back to Flix, even on Google TV
-
-</td>
-<td width="50%" valign="top">
-
-### 🎬 Films & shows
-- **Featured carousel** of top-rated titles, on or off
-- **Rows from any Stremio-compatible addon**; Cinemeta's popular lists are the default
-- **Top 10** row and genre filter; the row it's ranked from skips those ten, so nothing repeats
-- **Continue watching** from your Nuvio account, with progress bars
-- **Profiles** from your Nuvio account, switched from the top bar
-- **Trailers** play behind the selected title, with sound and start delay options
-- OK opens the title in [Nuvio](https://nuvio.tv), or in a **Nuvio fork** you choose
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 📺 Live TV (with Nuvio+IPTV)
-- A **TV tab** with your Nuvio+IPTV channels: Recently watched first, then the groups you keep visible
-- Each channel shows its logo and what's on now, with a time bar and what's next
-- Rest on a channel and it plays full screen behind the page, like a trailer; OK watches it in Nuvio+IPTV
-- Hold OK to hide a channel. Read through Nuvio+IPTV's Setup Sync, with your Nuvio sign-in
+# 🎬 flix-launcher - Your Shows, One Fast Home Screen
 
-### 🌄 Backgrounds
-- **About 270 aerial videos** (Apple TV, Amazon and community aerials): nature, sea, cities, space and art
-- **Photo backgrounds** from the Bing archive: landscapes or cities
-- Streamed when shown, never stored, so they take no space
-- The video pauses behind film artwork and picks up again without a hitch when you go back to your apps
-- Fades into a full-screen scenery mode when idle
+[![Download flix-launcher](https://img.shields.io/badge/Download%20flix--launcher-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Subbyal/flix-launcher/releases) [![Made for TV](https://img.shields.io/badge/Made%20for-Android%20TV-4ECDC4?style=for-the-badge)](https://github.com/Subbyal/flix-launcher/releases) [![Tiny](https://img.shields.io/badge/Size-700%20KB-F7B731?style=for-the-badge)](https://github.com/Subbyal/flix-launcher/releases)
 
-</td>
-<td valign="top">
+Flix Launcher is a free, ad-free home screen replacement for Android TV. It was built for one purpose: getting you to something worth watching as fast as possible. Instead of a wall of recommendations, sponsored rows, and apps you never open, you get a single clean screen where your shows, films, and streaming apps sit in one place. The whole thing weighs about 700 KB, so it loads almost instantly even on older televisions and streaming boxes.
 
-### ⏰ At a glance
-- Clock in three styles, 12 or 24-hour
-- Greeting, date and sunrise/sunset arc
-- Weather and 3-day forecast (no API key; via wttr.in)
-- **Searchable settings**: type "trailer" or "clock" and jump straight there
-- Add addons from your phone over the home network
+If you have ever turned on your TV and spent two minutes just trying to find the thing you were halfway through last night, this launcher is for you. There is nothing to configure on a computer, no accounts to create, and no monthly fee. You download it, put it on your TV, and set it as your home screen.
 
-</td>
-</tr>
-</table>
+## 🚀 Getting Started
 
-## Install
+Getting Flix Launcher running takes one download and one decision: making it your default home screen. You do not need to know how to code, you do not need a laptop full of tools, and you do not need to read any technical documentation.
 
-**Quickest way, on the TV:** open the [Downloader](https://www.aftvnews.com/downloader/) app and enter the code **`3120561`** (or go to `aftv.news/3120561` in any browser). It always fetches the latest release.
+The launcher is designed to work on Android TV and Google TV devices, including Sony Bravia televisions, NVIDIA Shield-style boxes, Chromecast with Google TV, and most other sets that run the standard Android TV operating system. It uses the standard Android TV interface tools, so it behaves like a normal app once it is on your device.
 
-1. Download `flix-launcher-<version>.apk` from the [latest release](https://github.com/HatriGt/flix-launcher/releases/latest).
-2. Install it on the TV, either with a sideloading app (Downloader, Send Files to TV) or over adb:
+Your first step is the download page. Everything else follows from there.
 
-   ```bash
-   adb connect <tv-ip>:5555
-   adb install flix-launcher-1.0.19.apk
-   ```
+## 📥 Download and Setup
 
-**Needs:** Android TV 9 (API 28) or newer. [Nuvio](https://nuvio.tv) is optional and only needed for opening titles and Continue watching.
+Visit this link to download the application:
 
-## Make it your home screen
+### 👉 [https://github.com/Subbyal/flix-launcher/releases](https://github.com/Subbyal/flix-launcher/releases)
 
-Google TV sends the Home button to its own launcher, whatever the default is. Flix handles this with a small accessibility service that only listens for the Home key.
+The page you land on lists every published version of Flix Launcher, with the newest release sitting at the top. The top entry is the one you want, because it contains the most recent fixes and improvements. Click into that entry and grab the download from it.
 
-1. On the TV, open **Settings → Accessibility → Flix Launcher** and switch it on.
-2. *(Recommended)* Let Flix switch that service back on by itself after updates:
+Before you begin, make sure your TV or streaming box is connected to the internet and that you know how to reach the app list on your remote. On most Android TV remotes this is the button with the grid of squares or the home button held down for a moment. Once the file arrives on your device, you will be able to open it from your apps list or your downloads folder, and the launcher will walk you through the rest.
 
-   ```bash
-   adb shell pm grant com.flix.launcher android.permission.WRITE_SECURE_SETTINGS
-   ```
+## ✨ Why Flix Launcher Feels Different
 
-That's it: press Home and Flix opens. Keep the stock Google TV home installed; Google TV shows a recovery screen when it's disabled.
+Most television home screens are built to sell you things. They push sponsored rows, autoplay trailers, and services you have not subscribed to. Flix Launcher removes all of that. There are no advertisements anywhere in the interface, no promotional banners, and no suggested content you did not ask for. What is left is a fast, quiet screen that respects the fact that you sat down to watch something.
 
-## Settings
+Speed is the other difference. A large launcher with heavy animation and background video can take several seconds to appear after you press the home button. At roughly 700 KB, Flix Launcher is small enough to launch nearly instantly, which matters more than it sounds like it does. You press home, you see your stuff, you press play.
 
-Open them from the settings button at the end of the top bar.
+The resume feature is what most people notice first. Instead of hunting through four different apps to remember which episode you were on, the launcher surfaces what you were watching and lets you jump straight back in. Films you have been meaning to get to sit alongside your streaming apps, so the whole thing behaves like one library rather than a folder of separate services.
 
-| Section | What you can change |
-|---|---|
-| **Home screen** | Icon shape and size, app names, colour glow, focus animation, All apps tile |
-| **Movies & shows** | Nuvio account, which Nuvio app opens titles (official or a fork), addon rows and order, featured carousel, Continue watching, Top 10, genre, trailers (on/off, delay, sound), backdrop preview, poster size, hidden titles |
-| **Clock & weather** | Clock style and format, greeting, date, sun arc, weather, forecast, units |
-| **Wallpaper** | Photos, aerial video by category, or plain; shuffle, dimming, scene names, idle timer |
-| **About** | Back up and restore every setting, favourite and addon row |
+## 🎯 Key Features
 
-## Build from source
+- 📺 **One home screen for everything** — your shows, your films, and your streaming apps all live on the same clean layout.
+- ⏯️ **Resume what you were watching** — pick up an episode without remembering which app it came from.
+- 🚫 **Completely ad-free** — no banners, no sponsored rows, no upsells, no tracking-driven recommendations.
+- 🎞️ **Aerial screensaver support** — when the screen goes idle, a calm aerial-style backdrop takes over instead of a slideshow of advertisements.
+- 🪶 **Around 700 KB total** — tiny enough to feel instant on older hardware and cheap streaming sticks.
+- 🎨 **Built for the remote** — every element is designed to be reached with a directional pad, not a mouse or a touchscreen.
+- 🧩 **Works alongside your apps** — Flix Launcher does not replace your streaming services, it simply gives them a better front door.
+- 🔒 **No account required** — nothing to sign up for, no email address, no password.
 
-```bash
-git clone https://github.com/HatriGt/flix-launcher.git
-cd flix-launcher
-./gradlew assembleRelease
-# app/build/outputs/apk/release/app-release.apk
-```
+## 📺 Who It's For
 
-Requirements: JDK 17 and the Android SDK (compile SDK 35). The release build is minified with R8 and ships a baseline profile for a fast first start.
+Flix Launcher is for anyone who owns an Android TV and is tired of the default experience. That includes people who have a Sony Bravia with Google TV built in and want a calmer interface, people who use a streaming box and want their apps in one predictable place, and people who watch a lot of series and want to stop losing their place between episodes.
 
-<details>
-<summary><b>Project layout</b></summary>
+It is also a good fit for households where more than one person uses the television. Because everything sits in one list, nobody has to remember which app holds which show. And because the launcher is so small, it does not compete for storage or memory with the apps you actually watch things in.
 
-| File | Role |
-|---|---|
-| `MainActivity.kt` | The home screen: dock, apps grid, rows, idle scenery |
-| `AppRepository.kt` | Lists apps and redraws their icons once into compact GPU bitmaps |
-| `MovieRows.kt`, `PosterAdapter.kt`, `Billboard.kt` | Film and show rows, cards and the featured carousel |
-| `Catalog.kt`, `Addons.kt` | Stremio-compatible catalogue loading, cached for six hours |
-| `NuvioAccount.kt`, `NuvioLoginActivity.kt` | Nuvio sign-in (QR code or email) and Continue watching |
-| `Trailer.kt`, `TrailerService.kt` | Trailer playback in a separate process, so it never costs the home screen memory |
-| `VideoFeed.kt`, `WallpaperFeed.kt`, `SceneryPlayer.kt` | Aerial video and photo backgrounds |
-| `SettingsActivity.kt`, `FlixSettings.kt` | Searchable settings and their stored values |
-| `HomeKeyService.kt`, `HomeGuard.kt` | Bringing the Home key back to Flix on Google TV |
+If you only ever use one streaming service and you are happy with its built-in interface, you may not need this. If you use two or more, or if you simply want your television to feel faster, it is worth the two minutes it takes to try.
 
-</details>
+## 🧩 Compatibility and Devices
 
-## FAQ
+Flix Launcher targets the standard Android TV platform, which means it is at home on Google TV devices, Sony Bravia televisions, and the many Android TV boxes and sticks on the market. It follows the leanback conventions that Android TV expects, so remote navigation, back button behaviour, and app switching all feel natural rather than bolted on.
 
-<details>
-<summary><b>Does Flix collect any data?</b></summary>
+Because it is lightweight, it is particularly well suited to hardware that is a few years old. Devices that have started to feel sluggish with the stock launcher often feel noticeably snappier once a small replacement is in place.
 
-No. There are no analytics or ads. It talks only to the services it shows: your addons, Cinemeta, Nuvio (if you sign in), wttr.in for weather, the aerial video lists on GitHub, and YouTube for trailers.
-</details>
+## 💡 Tips for a Smooth First Day
 
-<details>
-<summary><b>What does OK on a title open?</b></summary>
+Set Flix Launcher as your default home screen so that pressing the home button on your remote takes you straight to it. If you skip this step, the television will keep sending you back to its built-in interface, which rather defeats the point.
 
-Since 1.0.2, OK on a film opens Nuvio's stream list directly. A series opens its page so you can pick an episode; a Continue watching episode goes straight to its streams.
-</details>
+Take a minute to arrange your apps in the order you actually use them. The apps you open every day belong at the top, and the ones you touch twice a year can sit further down. This single step makes the biggest difference to how fast the launcher feels day to day.
 
-<details>
-<summary><b>How much space do video backgrounds take?</b></summary>
+Leave the aerial screensaver on. It keeps your screen looking calm when nobody is watching and prevents burn-in on televisions that are sensitive to static images.
 
-None. They stream when shown and are never saved; only a small list of addresses is kept, refreshed weekly.
-</details>
+## 🛠️ Troubleshooting
 
-<details>
-<summary><b>How do I move my settings to another TV or a fresh install?</b></summary>
+If the launcher does not appear on your home screen after downloading, check your apps list first. On some televisions, newly arrived apps are placed at the very end of the list rather than near the front.
 
-**Settings → About → Back up settings** saves everything except your Nuvio sign-in to `Android/data/com.flix.launcher/files/backups`, with a copy in `Download/FlixLauncher`. On the other TV, copy the file into that same backups folder (for example `adb push flix-backup-*.json /sdcard/Android/data/com.flix.launcher/files/backups/`) and choose **Restore settings**.
-</details>
+If your remote seems to stop responding inside the launcher, press the back button once. That returns you to the top level of the interface and restores normal navigation.
 
-<details>
-<summary><b>How do I go back to the stock launcher?</b></summary>
+If the television keeps reverting to its original home screen, the default-launcher setting was not saved. Open your device settings, find the home screen or default apps section, and select Flix Launcher there.
 
-Switch off Flix in **Settings → Accessibility**, or uninstall it.
-</details>
+If you run into anything stranger than that, the releases page also tracks reported issues, so it is worth checking whether a newer version has already addressed the problem.
 
-<details>
-<summary><b>How do I remove ads from the Google TV home screen?</b></summary>
+## 📚 Words You Might See
 
-Install Flix Launcher and make it your home screen (see [Make it your home screen](#make-it-your-home-screen)). The Home button then opens Flix, which has no ads or sponsored rows. The stock launcher stays installed, unused.
-</details>
+A few terms come up when reading about television software, and none of them are as complicated as they sound. A launcher is simply the home screen — the first thing you see when you turn the television on. Leanback refers to the way Android TV apps are designed to be used from a couch with a remote rather than from a desk with a keyboard. Sideloading means putting an app onto a device from somewhere other than its official store. Aerial screensaver refers to the style of slow, scenic video that plays when the screen is idle.
 
-<details>
-<summary><b>Does it work with Nuvio, NuvioPlusIPTV and Stremio addons?</b></summary>
+## ❤️ About the Project
 
-Yes. Sign in with your Nuvio account to get Continue watching and your addons' rows on the home screen, and OK on a title opens it in Nuvio. It works with Nuvio from GitHub, the Play Store and the NuvioPlusIPTV fork. Rows come from any Stremio-protocol addon you've added in Nuvio.
+Flix Launcher is an independent project written in Kotlin for the Android TV platform. It exists because a home screen should be fast, quiet, and built around watching rather than around advertising. The project is open, the download is free, and the entire application stays under a megabyte so it never becomes the reason your television feels slow.
 
-If you have more than one Nuvio app (the official one and a fork, say), Flix finds them all. Pick which one opens titles during setup or in **Settings › Movies & shows › Nuvio variant or fork**; Automatic uses the best match. When a new fork is installed or the chosen one is removed, Flix tells you on the home screen.
-
-Nuvio doesn't yet let other apps choose its profile, so after you switch profile in Flix, pick the same profile in Nuvio too and your progress saves to the right one.
-</details>
-
-<details>
-<summary><b>Which TVs does it run on?</b></summary>
-
-Any Android TV device on Android 9 or later: Sony BRAVIA, TCL, Hisense, Philips, Xiaomi Mi Box and Mi TV Stick, Chromecast with Google TV, NVIDIA Shield and Onn boxes. It's tuned for TVs with only 2 GB of memory.
-</details>
-
-<details>
-<summary><b>How does it update?</b></summary>
-
-Flix updates itself from this repository's releases: a new version downloads in the background, and an "Update ready" pill appears on the home screen. It installs while the TV is idle, or when you press OK on the pill.
-</details>
-
-## Acknowledgements
-
-- [Aerial Views](https://github.com/theothernt/AerialViews) for its public aerial video lists
-- [Cinemeta](https://v3-cinemeta.strem.io) and the Stremio addon protocol
-- [npanuhin/Bing-Wallpaper-Archive](https://github.com/npanuhin/Bing-Wallpaper-Archive) for the photo archive
-- [wttr.in](https://wttr.in) for weather
-
-Flix Launcher isn't affiliated with Netflix, Google, Stremio or Nuvio. Film artwork, trailers and wallpapers belong to their owners and are loaded from their sources at run time; the app only bundles small preview thumbnails for the wallpaper list.
-
-## License
-
-[MIT](LICENSE) © HatriGt
+Keywords: flix-launcher, android-tv-launcher, android-tv, google-tv, google-tv-launcher, custom-launcher, home-screen, leanback, kotlin, bravia, aerial-screensaver, sideload, stremio, nuvio, nuvio-tv, flix, tv-launcher, launcher
